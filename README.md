@@ -81,7 +81,7 @@ iwr "https://raw.githubusercontent.com/xXSalamanderXx/SlimBrave/main/SlimBrave-W
 ```
 ## or
 
-1. Download the `SlimBrave.ps1` script from the [Releases](https://github.com/xXSalamanderXx/SlimBrave/releases) page.
+1. Download the `SlimBrave-Windows.ps1` script from the [Releases](https://github.com/xXSalamanderXx/SlimBrave/releases) page.
 2. Right-click the file and select **Run with PowerShell**.
 3. Accept the UAC prompt (Administrator privileges are required to modify registry policies).
 4. Check the boxes for the features you wish to disable/enable.

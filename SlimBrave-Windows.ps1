@@ -1,4 +1,4 @@
-# Slimbrave - Revived - v1.2.1 (Windows)
+# Slimbrave - Revived - v1.2.2 (Windows)
 
 if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Start-Process powershell -ArgumentList "-File `"$($MyInvocation.MyCommand.Path)`"" -Verb RunAs
@@ -40,7 +40,7 @@ if (-not (Test-Path -Path $global:registryPath)) {
 
 Clear-Host
 $form = New-Object System.Windows.Forms.Form
-$form.Text = "SlimBrave - Revived v1.2.1"
+$form.Text = "SlimBrave - Revived v1.2.2"
 $form.ForeColor = [System.Drawing.Color]::White
 $form.Size = New-Object System.Drawing.Size(1300, 850)
 $form.MinimumSize = New-Object System.Drawing.Size(1300, 850)
@@ -153,7 +153,7 @@ $channelDropdown.Add_SelectedIndexChanged({
         Write-Log "Created new Brave Policy registry key for $($channelDropdown.SelectedItem)."
     }
     Reload-UIFromRegistry
-    Update-Status "Target channel switched to $($channelDropdown.SelectedItem). UI reloaded."
+    if (-not $script:legacyStaged) { Update-Status "Target channel switched to $($channelDropdown.SelectedItem). UI reloaded." }
 })
 
 $presetLabel = New-Object System.Windows.Forms.Label
@@ -176,37 +176,37 @@ $form.Controls.Add($presetDropdown)
 
 $script:presetTable = [ordered]@{
     "Maximum Privacy" = @{
-        Features = @('AccessibilityImageLabelsEnabled', 'AutofillAddressEnabled', 'AutofillCreditCardEnabled', 'BackgroundModeEnabled', 'BasicAuthOverHttpEnabled', 'BlockExternalExtensions', 'BlockThirdPartyCookies', 'BraveAIChatEnabled', 'BraveDeAMPEnabled', 'BraveDebouncingEnabled', 'BraveLocalAiEnabled', 'BraveNewsDisabled', 'BraveP3AEnabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveSpeedreaderEnabled', 'BraveStatsPingEnabled', 'BraveTalkDisabled', 'BraveTrackersStrippingEnabled', 'BraveWalletDisabled', 'BraveWaybackMachineEnabled', 'BraveWebDiscoveryEnabled', 'BrowserSignin', 'DefaultJavaScriptOptimizerSetting', 'ExtensionInstallTypeBlocklist', 'ExternalProtocolDialogShowAlwaysOpenCheckbox', 'GlobalPrivacyControlEnabled', 'HttpsOnlyMode', 'MetricsReportingEnabled', 'NetworkPredictionOptions', 'OriginKeyedProcessesEnabled', 'ReduceAcceptLanguage', 'RemoteDebuggingAllowed', 'SearchSuggestEnabled', 'SitePerProcess', 'SpellCheckServiceEnabled', 'UrlKeyedAnonymizedDataCollectionEnabled', 'WebRtcIPHandling', 'XSLTEnabled', 'BraveVPNDisabled')
-        Permissions = @{DefaultGeolocationSetting = 'Block'; DefaultNotificationsSetting = 'Block'; DefaultPopupsSetting = 'Block'; DefaultWebUsbGuardSetting = 'Block'; DefaultSerialGuardSetting = 'Block'; DefaultWebHidGuardSetting = 'Block'; DefaultFileSystemReadGuardSetting = 'Block'; DefaultClipboardSetting = 'Block'; DefaultWindowPlacementSetting = 'Block'; DefaultLocalFontsSetting = 'Block'; PaymentMethodQueryEnabled = 'Block'; DefaultSensorsSetting = 'Block'}
+        Features = @('AccessibilityImageLabelsEnabled', 'AutofillAddressEnabled', 'AutofillCreditCardEnabled', 'BackgroundModeEnabled', 'BasicAuthOverHttpEnabled', 'BlockExternalExtensions', 'BlockThirdPartyCookies', 'BraveAIChatEnabled', 'BraveDeAmpEnabled', 'BraveDebouncingEnabled', 'BraveLocalAIEnabled', 'BraveNewsDisabled', 'BraveP3AEnabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveSpeedreaderEnabled', 'BraveStatsPingEnabled', 'BraveTalkDisabled', 'BraveTrackingQueryParametersFilteringEnabled', 'BraveWalletDisabled', 'BraveWaybackMachineEnabled', 'BraveWebDiscoveryEnabled', 'BrowserSignin', 'DefaultJavaScriptOptimizerSetting', 'ExtensionInstallTypeBlocklist', 'ExternalProtocolDialogShowAlwaysOpenCheckbox', 'BraveGlobalPrivacyControlEnabled', 'HttpsOnlyMode', 'MetricsReportingEnabled', 'NetworkPredictionOptions', 'OriginKeyedProcessesEnabled', 'BraveReduceLanguageEnabled', 'RemoteDebuggingAllowed', 'SearchSuggestEnabled', 'SitePerProcess', 'SpellCheckServiceEnabled', 'UrlKeyedAnonymizedDataCollectionEnabled', 'WebRtcIPHandling', 'XSLTEnabled', 'BraveVPNDisabled')
+        Permissions = @{DefaultGeolocationSetting = 'Block'; DefaultNotificationsSetting = 'Block'; DefaultPopupsSetting = 'Block'; DefaultWebUsbGuardSetting = 'Block'; DefaultSerialGuardSetting = 'Block'; DefaultWebHidGuardSetting = 'Block'; DefaultFileSystemReadGuardSetting = 'Block'; DefaultClipboardSetting = 'Block'; DefaultWindowManagementSetting = 'Block'; DefaultLocalFontsSetting = 'Block'; PaymentMethodQueryEnabled = 'Block'; DefaultSensorsSetting = 'Block'}
         SafeBrowsing = 'On'; DnsMode = 'Automatic'
     }
     "High Security" = @{
-        Features = @('BackgroundModeEnabled', 'BasicAuthOverHttpEnabled', 'BlockExternalExtensions', 'BlockThirdPartyCookies', 'BraveAIChatEnabled', 'BraveLocalAiEnabled', 'BraveNewsDisabled', 'BraveP3AEnabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveSpeedreaderEnabled', 'BraveStatsPingEnabled', 'BraveTalkDisabled', 'BraveWalletDisabled', 'BraveWaybackMachineEnabled', 'BraveWebDiscoveryEnabled', 'DefaultJavaScriptOptimizerSetting', 'ExtensionInstallTypeBlocklist', 'ExternalProtocolDialogShowAlwaysOpenCheckbox', 'HttpsOnlyMode', 'MetricsReportingEnabled', 'OriginKeyedProcessesEnabled', 'RemoteDebuggingAllowed', 'SSLErrorOverrideAllowed', 'SafeBrowsingProceedAnywayDisabled', 'SitePerProcess', 'UrlKeyedAnonymizedDataCollectionEnabled', 'XSLTEnabled', 'BraveVPNDisabled')
+        Features = @('BackgroundModeEnabled', 'BasicAuthOverHttpEnabled', 'BlockExternalExtensions', 'BlockThirdPartyCookies', 'BraveAIChatEnabled', 'BraveLocalAIEnabled', 'BraveNewsDisabled', 'BraveP3AEnabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveSpeedreaderEnabled', 'BraveStatsPingEnabled', 'BraveTalkDisabled', 'BraveWalletDisabled', 'BraveWaybackMachineEnabled', 'BraveWebDiscoveryEnabled', 'DefaultJavaScriptOptimizerSetting', 'ExtensionInstallTypeBlocklist', 'ExternalProtocolDialogShowAlwaysOpenCheckbox', 'HttpsOnlyMode', 'MetricsReportingEnabled', 'OriginKeyedProcessesEnabled', 'RemoteDebuggingAllowed', 'SSLErrorOverrideAllowed', 'DisableSafeBrowsingProceedAnyway', 'SitePerProcess', 'UrlKeyedAnonymizedDataCollectionEnabled', 'XSLTEnabled', 'BraveVPNDisabled')
         Permissions = @{DefaultPopupsSetting = 'Block'; DefaultWebUsbGuardSetting = 'Block'; DefaultSerialGuardSetting = 'Block'; DefaultWebHidGuardSetting = 'Block'; DefaultFileSystemReadGuardSetting = 'Block'; DefaultClipboardSetting = 'Block'}
         SafeBrowsing = 'On'; DnsMode = 'Automatic'
     }
     "Performance Focused" = @{
-        Features = @('BackgroundModeEnabled', 'BraveLocalAiEnabled', 'BraveNewsDisabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveTalkDisabled', 'BraveWalletDisabled', 'EnableMediaRouter', 'HighEfficiencyModeEnabled', 'BraveVPNDisabled')
+        Features = @('BackgroundModeEnabled', 'BraveLocalAIEnabled', 'BraveNewsDisabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveTalkDisabled', 'BraveWalletDisabled', 'EnableMediaRouter', 'HighEfficiencyModeEnabled', 'BraveVPNDisabled')
         Permissions = @{}
         SafeBrowsing = 'On'; DnsMode = ''
     }
     "Strict Parental Controls" = @{
-        Features = @('AllowDeletingBrowserHistory', 'BasicAuthOverHttpEnabled', 'BraveAIChatEnabled', 'BraveLocalAiEnabled', 'BrowserGuestModeEnabled', 'ExtensionInstallBlocklist', 'ExtensionInstallTypeBlocklist', 'ForceGoogleSafeSearch', 'ForceYouTubeRestrict', 'IncognitoModeAvailability', 'PromptForDownloadLocation', 'RemoteDebuggingAllowed', 'SSLErrorOverrideAllowed', 'SafeBrowsingProceedAnywayDisabled', 'SpellCheckServiceEnabled', 'SyncDisabled', 'TorDisabled')
+        Features = @('AllowDeletingBrowserHistory', 'BasicAuthOverHttpEnabled', 'BraveAIChatEnabled', 'BraveLocalAIEnabled', 'BrowserGuestModeEnabled', 'ExtensionInstallBlocklist', 'ExtensionInstallTypeBlocklist', 'ForceGoogleSafeSearch', 'ForceYouTubeRestrict', 'IncognitoModeAvailability', 'PromptForDownloadLocation', 'RemoteDebuggingAllowed', 'SSLErrorOverrideAllowed', 'DisableSafeBrowsingProceedAnyway', 'SpellCheckServiceEnabled', 'SyncDisabled', 'TorDisabled')
         Permissions = @{DefaultPopupsSetting = 'Block'; DefaultNotificationsSetting = 'Block'}
         SafeBrowsing = 'On'; DnsMode = 'Secure'
     }
     "Balanced Privacy" = @{
-        Features = @('BasicAuthOverHttpEnabled', 'BlockExternalExtensions', 'BlockThirdPartyCookies', 'BraveDeAMPEnabled', 'BraveDebouncingEnabled', 'BraveLocalAiEnabled', 'BraveNewsDisabled', 'BraveP3AEnabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveStatsPingEnabled', 'BraveTrackersStrippingEnabled', 'BraveWalletDisabled', 'ExtensionInstallTypeBlocklist', 'GlobalPrivacyControlEnabled', 'MetricsReportingEnabled', 'RemoteDebuggingAllowed', 'SpellCheckServiceEnabled', 'UrlKeyedAnonymizedDataCollectionEnabled')
+        Features = @('BasicAuthOverHttpEnabled', 'BlockExternalExtensions', 'BlockThirdPartyCookies', 'BraveDeAmpEnabled', 'BraveDebouncingEnabled', 'BraveLocalAIEnabled', 'BraveNewsDisabled', 'BraveP3AEnabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveStatsPingEnabled', 'BraveTrackingQueryParametersFilteringEnabled', 'BraveWalletDisabled', 'ExtensionInstallTypeBlocklist', 'BraveGlobalPrivacyControlEnabled', 'MetricsReportingEnabled', 'RemoteDebuggingAllowed', 'SpellCheckServiceEnabled', 'UrlKeyedAnonymizedDataCollectionEnabled')
         Permissions = @{DefaultPopupsSetting = 'Block'; PaymentMethodQueryEnabled = 'Block'; DefaultSensorsSetting = 'Block'}
         SafeBrowsing = 'On'; DnsMode = 'Automatic'
     }
     "Developer" = @{
-        Features = @('BraveDeAMPEnabled', 'BraveDebouncingEnabled', 'BraveLocalAiEnabled', 'BraveNewsDisabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveWalletDisabled', 'SpellCheckServiceEnabled')
+        Features = @('BraveDeAmpEnabled', 'BraveDebouncingEnabled', 'BraveLocalAIEnabled', 'BraveNewsDisabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveWalletDisabled', 'SpellCheckServiceEnabled')
         Permissions = @{}
         SafeBrowsing = 'On'; DnsMode = ''
     }
     "Brave Origin" = @{
-        Features = @('BraveAIChatEnabled', 'BraveEmailAliasesEnabled', 'BraveLocalAiEnabled', 'BraveNewsDisabled', 'BraveP3AEnabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveSpeedreaderEnabled', 'BraveStatsPingEnabled', 'BraveTalkDisabled', 'BraveWalletDisabled', 'BraveWaybackMachineEnabled', 'BraveWebDiscoveryEnabled', 'TorDisabled', 'BraveVPNDisabled')
+        Features = @('BraveAIChatEnabled', 'EmailAliasesEnabled', 'BraveLocalAIEnabled', 'BraveNewsDisabled', 'BraveP3AEnabled', 'BravePlaylistEnabled', 'BraveRewardsDisabled', 'BraveSpeedreaderEnabled', 'BraveStatsPingEnabled', 'BraveTalkDisabled', 'BraveWalletDisabled', 'BraveWaybackMachineEnabled', 'BraveWebDiscoveryEnabled', 'TorDisabled', 'BraveVPNDisabled')
         Permissions = @{}
         SafeBrowsing = ''; DnsMode = ''
     }
@@ -262,6 +262,17 @@ function Set-MarkerToolTip($marker, [string]$text) {
     }
 }
 
+# Hidden markers have no window handle, so WinForms does not move them when their
+# panel scrolls. Re-anchor a marker to its row whenever it is shown or laid out.
+function Sync-FeatureMarker($cb, $marker) {
+    $top = if ($cb.Parent -eq $midPanel) { $cb.Top + [int](($cb.Height - $marker.Height) / 2) } else { $cb.Top + 3 }
+    $marker.Location = New-Object System.Drawing.Point(($cb.Right + 6), $top)
+}
+
+function Sync-ValueMarker($item) {
+    $item.Marker.Location = New-Object System.Drawing.Point(($item.Control.Right + 12), ($item.Control.Top + 3))
+}
+
 function Update-FeatureVisual($cb) {
     $key = $cb.Tag.Key
     if (-not $script:featureMarkers.ContainsKey($key)) { return }
@@ -304,6 +315,7 @@ function Update-FeatureVisual($cb) {
     $cb.ForeColor = $color
     $marker.ForeColor = $color
     Set-MarkerToolTip $marker $reason
+    Sync-FeatureMarker $cb $marker
     $marker.Visible = $true
 }
 
@@ -375,6 +387,7 @@ function Update-ValueVisual([string]$key) {
 
     $item.Marker.ForeColor = $color
     Set-MarkerToolTip $item.Marker $reason
+    Sync-ValueMarker $item
     $item.Marker.Visible = $true
 }
 
@@ -670,6 +683,26 @@ function Remove-SlimBraveList ($Feature) {
     elseif (Test-Path -LiteralPath $path -ErrorAction Stop) { Write-Log "Preserved nonmatching policy list: $($Feature.Key)" }
 }
 
+# Names earlier SlimBrave releases wrote that Brave does not read (wrong or deprecated
+# policy names), mapped to the current feature key and the value SlimBrave used to write.
+$script:legacyFeatureNames = [ordered]@{
+    BraveDeAMPEnabled                 = @('BraveDeAmpEnabled', 1)
+    BraveLocalAiEnabled               = @('BraveLocalAIEnabled', 0)
+    BraveEmailAliasesEnabled          = @('EmailAliasesEnabled', 0)
+    BraveTrackersStrippingEnabled     = @('BraveTrackingQueryParametersFilteringEnabled', 1)
+    GlobalPrivacyControlEnabled       = @('BraveGlobalPrivacyControlEnabled', 1)
+    ReduceAcceptLanguage              = @('BraveReduceLanguageEnabled', 1)
+    SafeBrowsingProceedAnywayDisabled = @('DisableSafeBrowsingProceedAnyway', 1)
+    DeveloperToolsDisabled            = @('DeveloperToolsAvailability', 1)
+}
+$script:legacyPermissionNames = @{ DefaultWindowPlacementSetting = 'DefaultWindowManagementSetting' }
+
+function Resolve-LegacyKey ([string]$Key) {
+    if ($script:legacyFeatureNames.Contains($Key)) { return $script:legacyFeatureNames[$Key][0] }
+    if ($script:legacyPermissionNames.ContainsKey($Key)) { return $script:legacyPermissionNames[$Key] }
+    return $Key
+}
+
 function Remove-RetiredPolicies {
     $retired = @{
         SafeBrowsingExtendedReportingEnabled = 0
@@ -682,10 +715,12 @@ function Remove-RetiredPolicies {
         FeedbackSurveysEnabled = 0
         PromotionsEnabled = 0
         SafeSitesFilterBehavior = 1
+        DefaultWindowPlacementSetting = @(2, 3)
     }
+    foreach ($name in $script:legacyFeatureNames.Keys) { $retired[$name] = $script:legacyFeatureNames[$name][1] }
     $key = Get-Item -LiteralPath $global:registryPath -ErrorAction Stop
     foreach ($name in $retired.Keys) {
-        if ($key.GetValueNames() -contains $name -and $key.GetValueKind($name) -eq 'DWord' -and $key.GetValue($name) -eq $retired[$name]) {
+        if ($key.GetValueNames() -contains $name -and $key.GetValueKind($name) -eq 'DWord' -and $key.GetValue($name) -in @($retired[$name])) {
             Remove-BravePolicyValue $name
         }
     }
@@ -724,12 +759,12 @@ $telemetryLabel.ForeColor = [System.Drawing.Color]::LightSalmon
 $leftPanel.Controls.Add($telemetryLabel)
 
 $telemetryFeatures = @(
-    @{ Name = "Disable Metrics Reporting"; Key = "MetricsReportingEnabled"; Value = 0; Type = "DWord"; ToolTip = "Prevents crash-report uploads; Brave does not send Chromium usage statistics." },
+    @{ Name = "Disable Metrics Reporting"; Key = "MetricsReportingEnabled"; Value = 0; Type = "DWord"; ToolTip = "Stops crash-report uploads; Brave does not send Chromium usage statistics." },
     @{ Name = "Disable URL Data Collection"; Key = "UrlKeyedAnonymizedDataCollectionEnabled"; Value = 0; Type = "DWord"; ToolTip = "Stops sending anonymized URLs to help improve the browser.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
     @{ Name = "Disable P3A Telemetry"; Key = "BraveP3AEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables Privacy-Preserving Product Analytics completely.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
     @{ Name = "Disable Daily Stats Ping"; Key = "BraveStatsPingEnabled"; Value = 0; Type = "DWord"; ToolTip = "Stops the daily active user ping.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
     @{ Name = "Disable Web Discovery"; Key = "BraveWebDiscoveryEnabled"; Value = 0; Type = "DWord"; ToolTip = "Prevents anonymous search/browsing data from being sent to Brave Search.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
-    @{ Name = "Limit Variations"; Key = "ChromeVariations"; Value = 1; Type = "DWord"; ToolTip = "Limits server-side studies to critical fixes (value 1). Can suppress fingerprint masking, clean-link copying and image metadata stripping. Restart Brave." }
+    @{ Name = "Limit Variations"; Key = "ChromeVariations"; Value = 1; Type = "DWord"; ToolTip = "Limits server-side studies to critical fixes; browser updates are unaffected. Can suppress fingerprint masking, clean-link copying and image metadata stripping. Restart Brave." }
 )
 
 [int]$leftY = 40
@@ -778,16 +813,16 @@ $privacyFeatures = @(
     @{ Name = "Disable Autofill (Credit Cards)"; Key = "AutofillCreditCardEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables saving and autofilling credit cards.`n`nSuggested Settings for Privacy: Ticked | Security: Unticked" },
     @{ Name = "Disable Password Manager"; Key = "PasswordManagerEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables the built-in password manager.`n`nSuggested Settings for Privacy: Ticked | Security: Unticked" },
     @{ Name = "Disable Browser Sign-in"; Key = "BrowserSignin"; Value = 0; Type = "DWord"; ToolTip = "Prevents syncing your data to cloud accounts.`n`nSuggested Settings for Privacy: Ticked | Security: Unticked" },
-    @{ Name = "Disable WebRTC IP Leak"; Key = "WebRtcIPHandling"; Value = "disable_non_proxied_udp"; Type = "String"; ToolTip = "Prevents your real IP address from leaking when using a VPN.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
+    @{ Name = "Disable WebRTC IP Leak"; Key = "WebRtcIPHandling"; Value = "disable_non_proxied_udp"; Type = "String"; ToolTip = "Restricts non-proxied WebRTC UDP; can affect calls and is not a VPN leak guarantee.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
     @{ Name = "Disable QUIC Protocol"; Key = "QuicAllowed"; Value = 0; Type = "DWord"; ToolTip = "Disables QUIC for web requests; WebRTC and WebTransport can still use UDP." },
     @{ Name = "Block Third Party Cookies"; Key = "BlockThirdPartyCookies"; Value = 1; Type = "DWord"; ToolTip = "Blocks all third-party tracking cookies.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
-    @{ Name = "Enable Global Privacy Control"; Key = "GlobalPrivacyControlEnabled"; Value = 1; Type = "DWord"; ToolTip = "Enables GPC to tell sites not to sell or share your data.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
-    @{ Name = "Enable De-AMP"; Key = "BraveDeAMPEnabled"; Value = 1; Type = "DWord"; ToolTip = "Bypasses Google AMP pages and redirects you to the original website.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
+    @{ Name = "Enable Global Privacy Control"; Key = "BraveGlobalPrivacyControlEnabled"; Value = 1; Type = "DWord"; ToolTip = "Enables GPC to tell sites not to sell or share your data.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
+    @{ Name = "Enable De-AMP"; Key = "BraveDeAmpEnabled"; Value = 1; Type = "DWord"; ToolTip = "Bypasses Google AMP pages and redirects you to the original website.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
     @{ Name = "Enable Debouncing"; Key = "BraveDebouncingEnabled"; Value = 1; Type = "DWord"; ToolTip = "Skips known tracking redirect hops before you reach your destination.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
-    @{ Name = "Strip URL Trackers"; Key = "BraveTrackersStrippingEnabled"; Value = 1; Type = "DWord"; ToolTip = "Automatically removes tracking parameters from URLs.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
-    @{ Name = "Reduce Language Fingerprinting"; Key = "ReduceAcceptLanguage"; Value = 1; Type = "DWord"; ToolTip = "Reduces the language data sent to sites to prevent fingerprinting.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
-    @{ Name = "Force Download Prompts"; Key = "PromptForDownloadLocation"; Value = 1; Type = "DWord"; ToolTip = "Forces Brave to ask where to save a file before downloading, preventing drive-by downloads.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
-    @{ Name = "Clear Data on Exit"; Key = "ClearBrowsingDataOnExitList"; Value = @("browsing_history", "download_history", "cookies_and_other_site_data", "cached_images_and_files", "password_signin", "autofill", "site_settings", "hosted_app_data"); Type = "List"; ToolTip = "Wipes all cookies, cache, and browsing history the moment the browser closes.`n`nSuggested Settings for Privacy: Ticked | Security: Unticked" },
+    @{ Name = "Strip URL Trackers"; Key = "BraveTrackingQueryParametersFilteringEnabled"; Value = 1; Type = "DWord"; ToolTip = "Automatically removes tracking parameters from URLs.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
+    @{ Name = "Reduce Language Fingerprinting"; Key = "BraveReduceLanguageEnabled"; Value = 1; Type = "DWord"; ToolTip = "Reduces the language data sent to sites to prevent fingerprinting.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
+    @{ Name = "Force Download Prompts"; Key = "PromptForDownloadLocation"; Value = 1; Type = "DWord"; ToolTip = "Prompts for a download location; does not guarantee protection from malicious downloads.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
+    @{ Name = "Clear Data on Exit"; Key = "ClearBrowsingDataOnExitList"; Value = @("browsing_history", "download_history", "cookies_and_other_site_data", "cached_images_and_files", "password_signin", "autofill", "site_settings", "hosted_app_data"); Type = "List"; ToolTip = "Wipes cookies, cache, history, saved passwords, autofill and site settings every time Brave closes.`n`nSuggested Settings for Privacy: Ticked | Security: Unticked" },
     @{ Name = "Force HTTPS-Only Mode"; Key = "HttpsOnlyMode"; Value = "force_enabled"; Type = "String"; ToolTip = "Requests strict HTTPS upgrades. Where Brave uses Chromium HTTPS-First, this may seed the setting rather than lock it. Check brave://settings/security." },
     @{ Name = "Disable Network Prediction"; Key = "NetworkPredictionOptions"; Value = 2; Type = "DWord"; ToolTip = "Stops speculative DNS lookups and preconnects to sites you never clicked.`n`nSuggested Settings for Privacy: Ticked | Security: Unticked" },
     @{ Name = "Disable Password Leak Detection"; Key = "PasswordLeakDetectionEnabled"; Value = 0; Type = "DWord"; ToolTip = "Pins the Google-backed leak check off as managed policy.`n`nSuggested Settings for Privacy: Ticked | Security: Unticked" }
@@ -845,33 +880,18 @@ $midPanel.Controls.Add($braveLabel)
 
 $midY += 30
 $braveFeatures = @(
-    @{ Name = "Disable Brave Rewards and Sponsored Elements"; Key = "BraveRewardsDisabled"; Value = 1; Type = "DWord"; ToolTip = "Disables Rewards and Brave-sponsored new tab imagery, not Brave Search ads. Some background ads key fetching may remain." },
+    @{ Name = "Disable Rewards and Sponsored Images"; Key = "BraveRewardsDisabled"; Value = 1; Type = "DWord"; ToolTip = "Disables Rewards and Brave-sponsored new tab imagery, not Brave Search ads. Some background ads key fetching may remain." },
     @{ Name = "Disable Brave Wallet"; Key = "BraveWalletDisabled"; Value = 1; Type = "DWord"; ToolTip = "Disables the built-in Brave Crypto Wallet.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
     @{ Name = "Disable Brave VPN"; Key = "BraveVPNDisabled"; Value = 1; Type = "DWord"; ToolTip = "Removes the Brave VPN integration and prompts.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
     @{ Name = "Disable Brave AI Chat"; Key = "BraveAIChatEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables Brave Leo (AI Chat) integration.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
-    @{ Name = "Disable Local AI (On-Device)"; Key = "BraveLocalAiEnabled"; Value = 0; Type = "DWord"; ToolTip = "Keeps Local AI off. The Neo audit found it off by default on Release, but on in Beta and Nightly." },
+    @{ Name = "Disable Local AI (On-Device)"; Key = "BraveLocalAIEnabled"; Value = 0; Type = "DWord"; ToolTip = "Keeps on-device Local AI off. It is off by default on Release but on in Beta and Nightly." },
     @{ Name = "Disable Tor"; Key = "TorDisabled"; Value = 1; Type = "DWord"; ToolTip = "Disables built-in Tor window support.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
     @{ Name = "Disable Sync"; Key = "SyncDisabled"; Value = 1; Type = "DWord"; ToolTip = "Disables Sync and removes this device from its sync chain. Rejoin with a code after lifting the policy." },
-    @{ Name = "Disable Brave News"; Key = "BraveNewsDisabled"; Value = 1; Type = "DWord"; ToolTip = "Disables the News feed; some Windows profiles can still show an empty News sidebar panel." },
+    @{ Name = "Disable Brave News"; Key = "BraveNewsDisabled"; Value = 1; Type = "DWord"; ToolTip = "Disables the Brave News feed on the New Tab page. Some Windows profiles can still show an empty News sidebar panel." },
     @{ Name = "Disable Brave Talk"; Key = "BraveTalkDisabled"; Value = 1; Type = "DWord"; ToolTip = "Removes the built-in video calling integration.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
     @{ Name = "Disable Speedreader"; Key = "BraveSpeedreaderEnabled"; Value = 0; Type = "DWord"; ToolTip = "Completely disables the Speedreader feature, reader mode, and automatic prompts.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
     @{ Name = "Disable Wayback Machine Prompts"; Key = "BraveWaybackMachineEnabled"; Value = 0; Type = "DWord"; ToolTip = "Stops Brave from asking to search the Internet Archive when you hit a 404 error.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
-    @{ Name = "Disable XSLT"; Key = "XSLTEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables legacy XML transforms; some RSS feeds or sitemaps may display unstyled." },
-    @{ Name = "Disable JavaScript Optimization"; Key = "DefaultJavaScriptOptimizerSetting"; Value = 2; Type = "DWord"; ToolTip = "Hardens the JavaScript engine at the cost of slower script-heavy sites." },
-    @{ Name = "Force Site Isolation"; Key = "SitePerProcess"; Value = 1; Type = "DWord"; ToolTip = "Locks desktop site isolation on. Restart Brave." },
-    @{ Name = "Isolate Origins"; Key = "OriginKeyedProcessesEnabled"; Value = 1; Type = "DWord"; ToolTip = "Separates most origins into processes; can increase RAM use. Restart Brave." },
-    @{ Name = "Disable Google Image Descriptions"; Key = "AccessibilityImageLabelsEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables server-generated image descriptions for screen-reader users." },
-    @{ Name = "Force YouTube Restricted Mode"; Key = "ForceYouTubeRestrict"; Value = 2; Type = "DWord"; ToolTip = "Enforces Strict Restricted Mode on YouTube." },
-    @{ Name = "Block Safe Browsing Bypass"; Key = "SafeBrowsingProceedAnywayDisabled"; Value = 1; Type = "DWord"; ToolTip = "Prevents clicking through Safe Browsing warnings." },
-    @{ Name = "Block Certificate Warning Bypass"; Key = "SSLErrorOverrideAllowed"; Value = 0; Type = "DWord"; ToolTip = "Prevents clicking through certificate errors." },
-    @{ Name = "Prevent Deleting History"; Key = "AllowDeletingBrowserHistory"; Value = 0; Type = "DWord"; ToolTip = "Disables user-initiated history deletion in the browser." },
-    @{ Name = "Disable App Launch Remember Option"; Key = "ExternalProtocolDialogShowAlwaysOpenCheckbox"; Value = 0; Type = "DWord"; ToolTip = "Removes the Always Allow checkbox from external app launch prompts." },
-    @{ Name = "Block Camera Access"; Key = "VideoCaptureAllowed"; Value = 0; Type = "DWord"; ToolTip = "Blocks camera requests except where an explicit capture allowlist applies." },
-    @{ Name = "Block Microphone Access"; Key = "AudioCaptureAllowed"; Value = 0; Type = "DWord"; ToolTip = "Blocks microphone requests except where an explicit capture allowlist applies." },
-    @{ Name = "Block Command-Line Extensions"; Key = "ExtensionInstallTypeBlocklist"; Value = @("command_line"); Type = "List"; ToolTip = "Blocks --load-extension after restart, not --disable-extensions-except. Can break test shortcuts." },
-    @{ Name = "Block Local Network Access"; Key = "LocalNetworkAccessBlockedForUrls"; Value = @("*"); Type = "List"; ToolTip = "Blocks local network requests from matching origins subject to higher-priority rules. Can break casting and local integrations." },
-    @{ Name = "Block Browser Dynamic Code"; Key = "DynamicCodeSettings"; Value = 1; Type = "DWord"; ToolTip = "Windows browser-process hardening. May break third-party software such as print drivers; restart Brave." },
-    @{ Name = "Disable Email Aliases"; Key = "BraveEmailAliasesEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables Brave's Email Aliases forwarding feature.`n`nSuggested Settings for Privacy: Ticked | Security: Unticked" }
+    @{ Name = "Disable Email Aliases"; Key = "EmailAliasesEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables Brave's Email Aliases forwarding feature.`n`nSuggested Settings for Privacy: Ticked | Security: Unticked" }
 )
 
 $midY += $braveLabel.Height + 8
@@ -924,7 +944,7 @@ $perfFeatures = @(
     @{ Name = "Disable Search Suggestions"; Key = "SearchSuggestEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables predictive search suggestions in the URL bar.`n`nSuggested Settings for Privacy: Ticked | Security: Unticked" },
     @{ Name = "Disable Printing"; Key = "PrintingEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables the browser print function.`n`nSuggested Settings for Privacy: Unticked | Security: Unticked" },
     @{ Name = "Disable Default Browser Prompt"; Key = "DefaultBrowserSettingEnabled"; Value = 0; Type = "DWord"; ToolTip = "Stops Brave from asking to be the default browser.`n`nSuggested Settings for Privacy: Ticked | Security: Unticked" },
-    @{ Name = "Disable Developer Tools"; Key = "DeveloperToolsDisabled"; Value = 1; Type = "DWord"; ToolTip = "Blocks developer tools and may break Brave full-page screenshots." },
+    @{ Name = "Disable Developer Tools"; Key = "DeveloperToolsAvailability"; Value = 2; Type = "DWord"; ToolTip = "Blocks developer tools (F12 / Inspect Element) and may break Brave full-page screenshots." },
     @{ Name = "Disable Brave Playlist"; Key = "BravePlaylistEnabled"; Value = 0; Type = "DWord"; ToolTip = "Removes the Brave Playlist media feature.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
     @{ Name = "Enable Memory Saver"; Key = "HighEfficiencyModeEnabled"; Value = 1; Type = "DWord"; ToolTip = "Forces Chromium High Efficiency Mode on to aggressively save RAM.`n`nSuggested Settings for Privacy: Unticked | Security: Unticked" },
     @{ Name = "Force Hardware Acceleration"; Key = "HardwareAccelerationModeEnabled_Force"; RegistryName = "HardwareAccelerationModeEnabled"; Value = 1; Type = "DWord"; ToolTip = "Pins the default hardware acceleration on so it can't drift.`n`nSuggested Settings for Privacy: Unticked | Security: Unticked" },
@@ -984,6 +1004,21 @@ $rightPanel.Controls.Add($accessLabel)
 
 $permY += 30
 $accessFeatures = @(
+    @{ Name = "Disable XSLT"; Key = "XSLTEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables legacy XML transforms; some RSS feeds or sitemaps may display unstyled." },
+    @{ Name = "Disable JavaScript Optimization"; Key = "DefaultJavaScriptOptimizerSetting"; Value = 2; Type = "DWord"; ToolTip = "Hardens the JavaScript engine at the cost of slower script-heavy sites." },
+    @{ Name = "Force Site Isolation"; Key = "SitePerProcess"; Value = 1; Type = "DWord"; ToolTip = "Locks desktop site isolation on. Restart Brave." },
+    @{ Name = "Isolate Origins"; Key = "OriginKeyedProcessesEnabled"; Value = 1; Type = "DWord"; ToolTip = "Separates most origins into processes; can increase RAM use. Restart Brave." },
+    @{ Name = "Disable Google Image Descriptions"; Key = "AccessibilityImageLabelsEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables server-generated image descriptions for screen-reader users." },
+    @{ Name = "Block Command-Line Extensions"; Key = "ExtensionInstallTypeBlocklist"; Value = @("command_line"); Type = "List"; ToolTip = "Blocks --load-extension after restart, not --disable-extensions-except. Can break test shortcuts." },
+    @{ Name = "Force Strict YouTube Restricted Mode"; Key = "ForceYouTubeRestrict"; Value = 2; Type = "DWord"; ToolTip = "Enforces Strict Restricted Mode on YouTube." },
+    @{ Name = "Block Safe Browsing Bypass"; Key = "DisableSafeBrowsingProceedAnyway"; Value = 1; Type = "DWord"; ToolTip = "Prevents clicking through Safe Browsing warnings." },
+    @{ Name = "Block Certificate Warning Bypass"; Key = "SSLErrorOverrideAllowed"; Value = 0; Type = "DWord"; ToolTip = "Prevents clicking through certificate errors." },
+    @{ Name = "Prevent Deleting History"; Key = "AllowDeletingBrowserHistory"; Value = 0; Type = "DWord"; ToolTip = "Disables user-initiated history deletion; history is still recorded." },
+    @{ Name = "Block Local Network Access"; Key = "LocalNetworkAccessBlockedForUrls"; Value = @("*"); Type = "List"; ToolTip = "Blocks local network requests from matching origins subject to higher-priority rules. Can break casting and local integrations." },
+    @{ Name = "Block Microphone Access"; Key = "AudioCaptureAllowed"; Value = 0; Type = "DWord"; ToolTip = "Blocks microphone requests except where an explicit capture allowlist applies." },
+    @{ Name = "Block Camera Access"; Key = "VideoCaptureAllowed"; Value = 0; Type = "DWord"; ToolTip = "Blocks camera requests except where an explicit capture allowlist applies." },
+    @{ Name = "Remove Always Allow for External Apps"; Key = "ExternalProtocolDialogShowAlwaysOpenCheckbox"; Value = 0; Type = "DWord"; ToolTip = "Removes the Always Allow checkbox from external app launch prompts." },
+    @{ Name = "Block Browser Dynamic Code"; Key = "DynamicCodeSettings"; Value = 1; Type = "DWord"; ToolTip = "Windows browser-process hardening. May break third-party software such as print drivers; restart Brave." },
     @{ Name = "Disable Guest Mode"; Key = "BrowserGuestModeEnabled"; Value = 0; Type = "DWord"; ToolTip = "Disables the guest profile escape hatch.`n`nSuggested Settings for Privacy: Unticked | Security: Ticked" },
     @{ Name = "Block All Extensions"; Key = "ExtensionInstallBlocklist"; Value = @("*"); Type = "List"; ToolTip = "Completely blocks all extension installations.`n`nSuggested Settings for Privacy: Unticked | Security: Unticked" },
     @{ Name = "Block Sideloaded Extensions"; Key = "BlockExternalExtensions"; Value = 1; Type = "DWord"; ToolTip = "Blocks silent extension installs while leaving user-chosen extensions working.`n`nSuggested Settings for Privacy: Ticked | Security: Ticked" },
@@ -1044,7 +1079,7 @@ $permissionSettings = @(
     @{ Name = "HID Devices"; Key = "DefaultWebHidGuardSetting"; Options = @("Not Set", "Ask", "Block"); ToolTip = "Allows sites to request access to Human Interface Devices (e.g. controllers).`n`nSuggested Settings for Privacy: Block | Security: Block" },
     @{ Name = "File Editing"; Key = "DefaultFileSystemReadGuardSetting"; Options = @("Not Set", "Ask", "Block"); ToolTip = "Allows sites to read and save files directly to your local file system.`n`nSuggested Settings for Privacy: Block | Security: Block" },
     @{ Name = "Clipboard"; Key = "DefaultClipboardSetting"; Options = @("Not Set", "Ask", "Block"); ToolTip = "Allows sites to read text and images copied to your clipboard.`n`nSuggested Settings for Privacy: Block | Security: Block" },
-    @{ Name = "Window Management"; Key = "DefaultWindowPlacementSetting"; Options = @("Not Set", "Ask", "Block"); ToolTip = "Allows sites to open windows on specific monitors or in fullscreen.`n`nSuggested Settings for Privacy: Block | Security: Block" },
+    @{ Name = "Window Management"; Key = "DefaultWindowManagementSetting"; Options = @("Not Set", "Ask", "Block"); ToolTip = "Allows sites to open windows on specific monitors or in fullscreen.`n`nSuggested Settings for Privacy: Block | Security: Block" },
     @{ Name = "Local Fonts"; Key = "DefaultLocalFontsSetting"; Options = @("Not Set", "Ask", "Block"); ToolTip = "Allows sites to fingerprint your device based on locally installed fonts.`n`nSuggested Settings for Privacy: Block | Security: Block" },
     @{ Name = "Payment Handlers"; Key = "PaymentMethodQueryEnabled"; Options = @("Not Set", "Block", "Allow"); ToolTip = "Block hides saved payment capability: canMakePayment returns true; hasEnrolledInstrument returns false." },
     @{ Name = "Motion Sensors"; Key = "DefaultSensorsSetting"; Options = @("Not Set", "Block", "Allow"); ToolTip = "Allows sites to access device orientation and motion sensors.`n`nSuggested Settings for Privacy: Block | Security: Block" }
@@ -1353,6 +1388,7 @@ function Restore-StateToUI ($stateObj) {
         }
         if ($stateObj.Features) {
             foreach ($featureKey in $stateObj.Features) {
+                $featureKey = Resolve-LegacyKey $featureKey
                 foreach ($checkbox in $allFeatures) {
                     if ($checkbox.Tag.Key -eq $featureKey) {
                         $checkbox.Checked = $true
@@ -1365,8 +1401,9 @@ function Restore-StateToUI ($stateObj) {
         foreach ($perm in $allPerms) { $perm.SelectedItem = "Not Set" }
         if ($stateObj.Permissions -and $stateObj.Permissions.PSObject.Properties) {
             foreach ($prop in $stateObj.Permissions.PSObject.Properties) {
+                $permKey = Resolve-LegacyKey $prop.Name
                 foreach ($perm in $allPerms) {
-                    if ($perm.Tag.Key -eq $prop.Name) {
+                    if ($perm.Tag.Key -eq $permKey) {
                         $perm.SelectedItem = $prop.Value
                         break
                     }
@@ -1549,6 +1586,11 @@ function Set-MiddleColumnLayout {
     if ($midPanel.AutoScroll -and $scrollY -gt 0) {
         $midPanel.AutoScrollPosition = New-Object System.Drawing.Point(0, $scrollY)
     }
+    # Restoring the scroll offset only moves controls that have a handle, which hidden
+    # markers lack; re-anchor every marker to its (now scrolled) checkbox.
+    foreach ($cb in $script:middleCheckboxes.Values) {
+        Sync-FeatureMarker $cb $script:featureMarkers[$cb.Tag.Key]
+    }
 }
 
 $script:middleCheckboxes = @{}
@@ -1586,15 +1628,12 @@ function Update-Layout {
     foreach ($cb in $allFeatures) {
         if ($cb.Parent -eq $midPanel) { continue }
         $cb.Width = $panelWidth - 100
-        $marker = $script:featureMarkers[$cb.Tag.Key]
-        $marker.Location = New-Object System.Drawing.Point(($cb.Right + 6), ($cb.Top + 3))
+        Sync-FeatureMarker $cb $script:featureMarkers[$cb.Tag.Key]
     }
 
     foreach ($perm in $allPerms) {
         $vItem = $script:valueItems[$perm.Tag.Key]
-        if ($vItem) {
-            $vItem.Marker.Location = New-Object System.Drawing.Point(($perm.Right + 12), ($perm.Top + 3))
-        }
+        if ($vItem) { Sync-ValueMarker $vItem }
     }
 
     foreach ($panel in @($leftPanel, $rightPanel)) {
@@ -1728,11 +1767,55 @@ function Reload-UIFromRegistry {
 
     Update-Baseline
     Check-DirtyState
+    Stage-LegacyPolicies $regProps
+}
+
+# Settings written under an old policy name are not enforced by Brave. Stage them under
+# the current name as unsaved changes so the markers flag them and Apply rewrites them.
+function Stage-LegacyPolicies ($regProps) {
+    $script:legacyStaged = 0
+    if ($null -eq $regProps) { return }
+    $staged = 0
+    foreach ($old in $script:legacyFeatureNames.Keys) {
+        $val = $regProps.$old
+        if ($null -eq $val -or $val -ne $script:legacyFeatureNames[$old][1]) { continue }
+        $new = $script:legacyFeatureNames[$old][0]
+        $cb = $allFeatures | Where-Object { $_.Tag.Key -ceq $new } | Select-Object -First 1
+        if ($cb -and -not $cb.Checked) { $cb.Checked = $true; $staged++ }
+    }
+    foreach ($old in $script:legacyPermissionNames.Keys) {
+        $val = $regProps.$old
+        $perm = $allPerms | Where-Object { $_.Tag.Key -ceq $script:legacyPermissionNames[$old] } | Select-Object -First 1
+        if ($null -eq $val -or -not $perm -or $perm.SelectedItem -cne 'Not Set') { continue }
+        $choice = switch ($val) { 3 { 'Ask' } 2 { 'Block' } 1 { 'Allow' } default { $null } }
+        if ($choice -and $perm.Items.Contains($choice)) { $perm.SelectedItem = $choice; $staged++ }
+    }
+    $script:legacyStaged = $staged
+    if ($staged) {
+        Update-Status "$staged setting(s) use outdated policy names and are not enforced. Click Apply Settings to re-save them."
+        if (-not $script:legacyPromptShown) {
+            $script:legacyPromptPending = $staged
+            if ($form.Visible) { Show-LegacyPrompt }
+        }
+    }
+}
+
+function Show-LegacyPrompt {
+    if (-not $script:legacyPromptPending) { return }
+    $count = $script:legacyPromptPending
+    $script:legacyPromptPending = 0
+    $script:legacyPromptShown = $true
+    [void][System.Windows.Forms.MessageBox]::Show(
+        "SlimBrave found $count setting(s) saved by an older version of SlimBrave under policy names Brave does not read, so Brave is not enforcing them.`n`nThey have been re-selected for you and are marked with (?). Click Apply Settings to re-save your configuration.",
+        "Re-save Your SlimBrave Settings",
+        [System.Windows.Forms.MessageBoxButtons]::OK,
+        [System.Windows.Forms.MessageBoxIcon]::Warning
+    )
 }
 
 $pullButton.Add_Click({
     Reload-UIFromRegistry
-    Update-Status "UI reloaded from current Brave registry settings."
+    if (-not $script:legacyStaged) { Update-Status "UI reloaded from current Brave registry settings." }
 })
 
 function Invoke-ApplySettings {
@@ -2018,6 +2101,7 @@ function Read-SlimBraveImport ([string]$Path) {
         if ($obj.Features -isnot [array]) { throw 'Features must be an array.' }
         foreach ($k in $obj.Features) {
             if ($k -isnot [string]) { throw 'Feature identifiers must be strings.' }
+            $k = Resolve-LegacyKey $k
             $match = $allFeatures | Where-Object { $_.Tag.Key -ceq $k } | Select-Object -First 1
             if (-not $match) {
                 $notes.Add('Ignored feature: ' + (($k -replace '[\p{Cc}\p{Cf}]','') | ForEach-Object { $_.Substring(0,[Math]::Min(80,$_.Length)) }))
@@ -2039,12 +2123,13 @@ function Read-SlimBraveImport ([string]$Path) {
     if ($null -ne $obj.Permissions) {
         if ($obj.Permissions -isnot [pscustomobject]) { throw 'Permissions must be a JSON object.' }
         foreach ($prop in $obj.Permissions.PSObject.Properties) {
-            $match = $allPerms | Where-Object { $_.Tag.Key -ceq $prop.Name } | Select-Object -First 1
+            $permKey = Resolve-LegacyKey $prop.Name
+            $match = $allPerms | Where-Object { $_.Tag.Key -ceq $permKey } | Select-Object -First 1
             if (-not $match -or $prop.Value -isnot [string] -or $prop.Value -cnotin $match.Tag.Options) {
                 $notes.Add('Ignored unsupported permission or value: ' + (($prop.Name -replace '[\p{Cc}\p{Cf}]','') | ForEach-Object { $_.Substring(0,[Math]::Min(80,$_.Length)) }))
                 continue
             }
-            $perms[$prop.Name] = $prop.Value
+            $perms[$permKey] = $prop.Value
         }
     }
     $sbVal = $obj.SafeBrowsing
@@ -2112,6 +2197,7 @@ $importButton.Add_Click({
 Write-Log "SlimBrave UI Loaded successfully."
 $form.Add_Shown({
     $form.ActiveControl = $null
+    Show-LegacyPrompt
 })
 
 Reload-UIFromRegistry

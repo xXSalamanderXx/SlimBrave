@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SlimBrave - Revived - v1.2.1 (macOS)
+# SlimBrave - Revived - v1.2.2 (macOS)
 
 import subprocess
 import sys
@@ -287,7 +287,7 @@ def main():
         {"Name": "Disable P3A Telemetry", "Key": "BraveP3AEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables Privacy-Preserving Product Analytics completely.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Disable Daily Stats Ping", "Key": "BraveStatsPingEnabled", "Value": False, "Type": "bool", "ToolTip": "Stops the daily active user ping.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Disable Web Discovery", "Key": "BraveWebDiscoveryEnabled", "Value": False, "Type": "bool", "ToolTip": "Prevents anonymous search/browsing data from being sent to Brave Search.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
-        {"Name": "Limit Variations", "Key": "ChromeVariations", "Value": 1, "Type": "int", "ToolTip": 'Allows only critical studies, not browser updates. Can suppress fingerprint masking, clean-link copying and image metadata stripping; restart Brave.'},
+        {"Name": "Limit Variations", "Key": "ChromeVariations", "Value": 1, "Type": "int", "ToolTip": 'Limits server-side studies to critical fixes; browser updates are unaffected. Can suppress fingerprint masking, clean-link copying and image metadata stripping. Restart Brave.'},
     ]
 
     privacy_features = [
@@ -295,41 +295,40 @@ def main():
         {"Name": "Disable Autofill (Credit Cards)", "Key": "AutofillCreditCardEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables saving and autofilling credit cards.\n\nSuggested Settings for Privacy: Ticked | Security: Unticked"},
         {"Name": "Disable Password Manager", "Key": "PasswordManagerEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables the built-in password manager.\n\nSuggested Settings for Privacy: Ticked | Security: Unticked"},
         {"Name": "Disable Browser Sign-in", "Key": "BrowserSignin", "Value": 0, "Type": "int", "ToolTip": "Prevents syncing your data to cloud accounts.\n\nSuggested Settings for Privacy: Ticked | Security: Unticked"},
-        {"Name": "Disable WebRTC IP Leak", "Key": "WebRtcIPHandling", "Value": "disable_non_proxied_udp", "Type": "string", "ToolTip": "Prevents your real IP address from leaking when using a VPN.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
-        {"Name": "Disable QUIC Protocol", "Key": "QuicAllowed", "Value": False, "Type": "bool", "ToolTip": "Forces standard TCP, stopping UDP firewall bypasses and tracking.\n\nSuggested Settings for Privacy: Unticked | Security: Ticked"},
+        {"Name": "Disable WebRTC IP Leak", "Key": "WebRtcIPHandling", "Value": "disable_non_proxied_udp", "Type": "string", "ToolTip": "Restricts non-proxied WebRTC UDP; can affect calls and is not a VPN leak guarantee.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
+        {"Name": "Disable QUIC Protocol", "Key": "QuicAllowed", "Value": False, "Type": "bool", "ToolTip": "Disables QUIC for web requests; WebRTC and WebTransport can still use UDP.\n\nSuggested Settings for Privacy: Unticked | Security: Ticked"},
         {"Name": "Block Third Party Cookies", "Key": "BlockThirdPartyCookies", "Value": True, "Type": "bool", "ToolTip": "Blocks all third-party tracking cookies.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
-        {"Name": "Enable Global Privacy Control", "Key": "GlobalPrivacyControlEnabled", "Value": True, "Type": "bool", "ToolTip": "Enables GPC to tell sites not to sell or share your data.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
-        {"Name": "Enable De-AMP", "Key": "BraveDeAMPEnabled", "Value": True, "Type": "bool", "ToolTip": "Bypasses Google AMP pages and redirects you to the original website.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
+        {"Name": "Enable Global Privacy Control", "Key": "BraveGlobalPrivacyControlEnabled", "Value": True, "Type": "bool", "ToolTip": "Enables GPC to tell sites not to sell or share your data.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
+        {"Name": "Enable De-AMP", "Key": "BraveDeAmpEnabled", "Value": True, "Type": "bool", "ToolTip": "Bypasses Google AMP pages and redirects you to the original website.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Enable Debouncing", "Key": "BraveDebouncingEnabled", "Value": True, "Type": "bool", "ToolTip": "Skips known tracking redirect hops before you reach your destination.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
-        {"Name": "Strip URL Trackers", "Key": "BraveTrackersStrippingEnabled", "Value": True, "Type": "bool", "ToolTip": "Automatically removes tracking parameters from URLs.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
-        {"Name": "Reduce Language Fingerprinting", "Key": "ReduceAcceptLanguage", "Value": True, "Type": "bool", "ToolTip": "Reduces the language data sent to sites to prevent fingerprinting.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
-        {"Name": "Force Download Prompts", "Key": "PromptForDownloadLocation", "Value": True, "Type": "bool", "ToolTip": "Forces Brave to ask where to save a file before downloading, preventing drive-by downloads.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
+        {"Name": "Strip URL Trackers", "Key": "BraveTrackingQueryParametersFilteringEnabled", "Value": True, "Type": "bool", "ToolTip": "Automatically removes tracking parameters from URLs.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
+        {"Name": "Reduce Language Fingerprinting", "Key": "BraveReduceLanguageEnabled", "Value": True, "Type": "bool", "ToolTip": "Reduces the language data sent to sites to prevent fingerprinting.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
+        {"Name": "Force Download Prompts", "Key": "PromptForDownloadLocation", "Value": True, "Type": "bool", "ToolTip": "Prompts for a download location; does not guarantee protection from malicious downloads.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Clear Data on Exit", "Key": "ClearBrowsingDataOnExitList", "Value": [
             "browsing_history", "download_history", "cookies_and_other_site_data", 
             "cached_images_and_files", "password_signin", "autofill", "site_settings", "hosted_app_data"
-        ], "Type": "array", "ToolTip": "Opt-in; can delete saved passwords, cookies, site settings, history and autofill on exit.\n\nSuggested Settings for Privacy: Ticked | Security: Unticked"},
-        {"Name": "Force HTTPS-Only Mode", "Key": "HttpsOnlyMode", "Value": "force_enabled", "Type": "string", "ToolTip": 'Requests strict HTTPS. On Chromium HTTPS-First builds this may preset rather than lock the setting.'},
+        ], "Type": "array", "ToolTip": "Wipes cookies, cache, history, saved passwords, autofill and site settings every time Brave closes.\n\nSuggested Settings for Privacy: Ticked | Security: Unticked"},
+        {"Name": "Force HTTPS-Only Mode", "Key": "HttpsOnlyMode", "Value": "force_enabled", "Type": "string", "ToolTip": 'Requests strict HTTPS upgrades. Where Brave uses Chromium HTTPS-First, this may seed the setting rather than lock it. Check brave://settings/security.'},
         {"Name": "Disable Network Prediction", "Key": "NetworkPredictionOptions", "Value": 2, "Type": "int", "ToolTip": "Stops speculative DNS lookups and preconnects to sites you never clicked.\n\nSuggested Settings for Privacy: Ticked | Security: Unticked"},
         {"Name": "Disable Password Leak Detection", "Key": "PasswordLeakDetectionEnabled", "Value": False, "Type": "bool", "ToolTip": "Pins the Google-backed leak check off as managed policy.\n\nSuggested Settings for Privacy: Ticked | Security: Unticked"},
     ]
 
     brave_features = [
-        {"Name": "Disable Brave Rewards", "Key": "BraveRewardsDisabled", "Value": True, "Type": "bool", "ToolTip": "Completely disables the Brave Crypto Rewards system.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
+        {"Name": "Disable Rewards and Sponsored Images", "Key": "BraveRewardsDisabled", "Value": True, "Type": "bool", "ToolTip": "Disables Rewards and Brave-sponsored new tab imagery, not Brave Search ads. Some background ads key fetching may remain.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Disable Brave Wallet", "Key": "BraveWalletDisabled", "Value": True, "Type": "bool", "ToolTip": "Disables the built-in Brave Crypto Wallet.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Disable Brave VPN", "Key": "BraveVPNDisabled", "Value": True, "Type": "bool", "ToolTip": "Removes the Brave VPN integration and prompts.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Disable Brave AI Chat", "Key": "BraveAIChatEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables Brave Leo (AI Chat) integration.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
-        {"Name": "Disable Local AI (On-Device)", "Key": "BraveLocalAiEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables on-device AI models. Requires Brave 1.94+.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
+        {"Name": "Disable Local AI (On-Device)", "Key": "BraveLocalAIEnabled", "Value": False, "Type": "bool", "ToolTip": "Keeps on-device Local AI off. It is off by default on Release but on in Beta and Nightly.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Disable Tor", "Key": "TorDisabled", "Value": True, "Type": "bool", "ToolTip": "Disables built-in Tor window support.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
-        {"Name": "Disable Sync", "Key": "SyncDisabled", "Value": True, "Type": "bool", "ToolTip": 'Disables Sync and removes the device from its chain; rejoin after lifting the policy.'},
-        {"Name": "Disable Brave News", "Key": "BraveNewsDisabled", "Value": True, "Type": "bool", "ToolTip": "Removes the Brave News feed bloat from the New Tab page.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
+        {"Name": "Disable Sync", "Key": "SyncDisabled", "Value": True, "Type": "bool", "ToolTip": 'Disables Sync and removes this device from its sync chain. Rejoin with a code after lifting the policy.'},
+        {"Name": "Disable Brave News", "Key": "BraveNewsDisabled", "Value": True, "Type": "bool", "ToolTip": "Disables the Brave News feed on the New Tab page.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Disable Brave Talk", "Key": "BraveTalkDisabled", "Value": True, "Type": "bool", "ToolTip": "Removes the built-in video calling integration.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Disable Speedreader", "Key": "BraveSpeedreaderEnabled", "Value": False, "Type": "bool", "ToolTip": "Completely disables the Speedreader feature, reader mode, and automatic prompts.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Disable Wayback Machine Prompts", "Key": "BraveWaybackMachineEnabled", "Value": False, "Type": "bool", "ToolTip": "Stops Brave from asking to search the Internet Archive when you hit a 404 error.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
-        {"Name": "Disable Email Aliases", "Key": "BraveEmailAliasesEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables Brave's Email Aliases forwarding feature.\n\nSuggested Settings for Privacy: Ticked | Security: Unticked"},
+        {"Name": "Disable Email Aliases", "Key": "EmailAliasesEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables Brave's Email Aliases forwarding feature.\n\nSuggested Settings for Privacy: Ticked | Security: Unticked"},
     ]
 
     perf_features = [
-        {"Name": "Disable Background Mode", "Key": "BackgroundModeEnabled", "Value": False, "Type": "bool", "ToolTip": "Prevents extensions/apps from running after the browser is closed.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Always Open PDF Externally", "Key": "AlwaysOpenPdfExternally", "Value": True, "Type": "bool", "ToolTip": "Forces PDFs to download and open in your system viewer instead of the browser.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Disable Translate", "Key": "TranslateEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables automatic translation prompts.\n\nSuggested Settings for Privacy: Unticked | Security: Unticked"},
         {"Name": "Disable Spellcheck", "Key": "SpellcheckEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables the built-in spellchecker completely to save CPU cycles.\n\nSuggested Settings for Privacy: Unticked | Security: Unticked"},
@@ -337,7 +336,7 @@ def main():
         {"Name": "Disable Search Suggestions", "Key": "SearchSuggestEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables predictive search suggestions in the URL bar.\n\nSuggested Settings for Privacy: Ticked | Security: Unticked"},
         {"Name": "Disable Printing", "Key": "PrintingEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables the browser print function.\n\nSuggested Settings for Privacy: Unticked | Security: Unticked"},
         {"Name": "Disable Default Browser Prompt", "Key": "DefaultBrowserSettingEnabled", "Value": False, "Type": "bool", "ToolTip": "Stops Brave from asking to be the default browser.\n\nSuggested Settings for Privacy: Ticked | Security: Unticked"},
-        {"Name": "Disable Developer Tools", "Key": "DeveloperToolsDisabled", "Value": True, "Type": "bool", "ToolTip": "Disables F12 / Inspect Element.\n\nSuggested Settings for Privacy: Unticked | Security: Ticked"},
+        {"Name": "Disable Developer Tools", "Key": "DeveloperToolsAvailability", "Value": 2, "Type": "int", "ToolTip": "Blocks developer tools (F12 / Inspect Element) and may break Brave full-page screenshots.\n\nSuggested Settings for Privacy: Unticked | Security: Ticked"},
         {"Name": "Disable Brave Playlist", "Key": "BravePlaylistEnabled", "Value": False, "Type": "bool", "ToolTip": "Removes the Brave Playlist media feature.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
         {"Name": "Enable Memory Saver", "Key": "HighEfficiencyModeEnabled", "Value": True, "Type": "bool", "ToolTip": "Forces Chromium High Efficiency Mode on to aggressively save RAM.\n\nSuggested Settings for Privacy: Unticked | Security: Unticked"},
         {"Name": "Force Hardware Acceleration", "Key": "HardwareAccelerationModeEnabled_Force", "RealKey": "HardwareAccelerationModeEnabled", "Value": True, "Type": "bool", "ToolTip": "Pins the default hardware acceleration on so it can't drift.\n\nSuggested Settings for Privacy: Unticked | Security: Unticked"},
@@ -346,20 +345,20 @@ def main():
     ]
 
     access_features = [
-        {'Name': 'Disable XSLT', 'Key': 'XSLTEnabled', 'Value': False, 'Type': 'bool', 'ToolTip': 'Can affect XML and RSS rendering.'},
-        {'Name': 'Disable JavaScript Optimization', 'Key': 'DefaultJavaScriptOptimizerSetting', 'Value': 2, 'Type': 'int', 'ToolTip': 'Hardens script execution; can slow script-heavy sites.'},
-        {'Name': 'Force Site Isolation', 'Key': 'SitePerProcess', 'Value': True, 'Type': 'bool', 'ToolTip': 'Locks site isolation on; restart Brave.'},
-        {'Name': 'Isolate Origins', 'Key': 'OriginKeyedProcessesEnabled', 'Value': True, 'Type': 'bool', 'ToolTip': 'Separates most origins; can increase RAM use.'},
-        {'Name': 'Disable Google Image Descriptions', 'Key': 'AccessibilityImageLabelsEnabled', 'Value': False, 'Type': 'bool', 'ToolTip': 'Prevents server-generated accessibility image labels.'},
-        {'Name': 'Block Command-Line Extensions', 'Key': 'ExtensionInstallTypeBlocklist', 'Value': ['command_line'], 'Type': 'array', 'ToolTip': 'Blocks --load-extension; can break developer shortcuts.'},
-        {'Name': 'Force Strict YouTube Restricted Mode', 'Key': 'ForceYouTubeRestrict', 'Value': 2, 'Type': 'int', 'ToolTip': 'Enforces YouTube Strict Restricted Mode.'},
-        {'Name': 'Block Safe Browsing Bypass', 'Key': 'SafeBrowsingProceedAnywayDisabled', 'Value': True, 'Type': 'bool', 'ToolTip': 'Stops click-through on Safe Browsing warnings.'},
-        {'Name': 'Block Certificate Warning Bypass', 'Key': 'SSLErrorOverrideAllowed', 'Value': False, 'Type': 'bool', 'ToolTip': 'Stops click-through on certificate errors.'},
-        {'Name': 'Prevent Deleting History', 'Key': 'AllowDeletingBrowserHistory', 'Value': False, 'Type': 'bool', 'ToolTip': 'Blocks deleting history, not recording it.'},
-        {'Name': 'Block Local Network Access', 'Key': 'LocalNetworkAccessBlockedForUrls', 'Value': ['*'], 'Type': 'array', 'ToolTip': 'Can break local devices and casting.'},
-        {'Name': 'Block Microphone Access', 'Key': 'AudioCaptureAllowed', 'Value': False, 'Type': 'bool', 'ToolTip': 'Capture allowlists may still apply.'},
-        {'Name': 'Block Camera Access', 'Key': 'VideoCaptureAllowed', 'Value': False, 'Type': 'bool', 'ToolTip': 'Capture allowlists may still apply.'},
-        {'Name': 'Remove Always Allow for External Apps', 'Key': 'ExternalProtocolDialogShowAlwaysOpenCheckbox', 'Value': False, 'Type': 'bool', 'ToolTip': 'Removes the remember-choice checkbox from app launch prompts.'},
+        {'Name': 'Disable XSLT', 'Key': 'XSLTEnabled', 'Value': False, 'Type': 'bool', 'ToolTip': 'Disables legacy XML transforms; some RSS feeds or sitemaps may display unstyled.'},
+        {'Name': 'Disable JavaScript Optimization', 'Key': 'DefaultJavaScriptOptimizerSetting', 'Value': 2, 'Type': 'int', 'ToolTip': 'Hardens the JavaScript engine at the cost of slower script-heavy sites.'},
+        {'Name': 'Force Site Isolation', 'Key': 'SitePerProcess', 'Value': True, 'Type': 'bool', 'ToolTip': 'Locks desktop site isolation on. Restart Brave.'},
+        {'Name': 'Isolate Origins', 'Key': 'OriginKeyedProcessesEnabled', 'Value': True, 'Type': 'bool', 'ToolTip': 'Separates most origins into processes; can increase RAM use. Restart Brave.'},
+        {'Name': 'Disable Google Image Descriptions', 'Key': 'AccessibilityImageLabelsEnabled', 'Value': False, 'Type': 'bool', 'ToolTip': 'Disables server-generated image descriptions for screen-reader users.'},
+        {'Name': 'Block Command-Line Extensions', 'Key': 'ExtensionInstallTypeBlocklist', 'Value': ['command_line'], 'Type': 'array', 'ToolTip': 'Blocks --load-extension after restart, not --disable-extensions-except. Can break test shortcuts.'},
+        {'Name': 'Force Strict YouTube Restricted Mode', 'Key': 'ForceYouTubeRestrict', 'Value': 2, 'Type': 'int', 'ToolTip': 'Enforces Strict Restricted Mode on YouTube.'},
+        {'Name': 'Block Safe Browsing Bypass', 'Key': 'DisableSafeBrowsingProceedAnyway', 'Value': True, 'Type': 'bool', 'ToolTip': 'Prevents clicking through Safe Browsing warnings.'},
+        {'Name': 'Block Certificate Warning Bypass', 'Key': 'SSLErrorOverrideAllowed', 'Value': False, 'Type': 'bool', 'ToolTip': 'Prevents clicking through certificate errors.'},
+        {'Name': 'Prevent Deleting History', 'Key': 'AllowDeletingBrowserHistory', 'Value': False, 'Type': 'bool', 'ToolTip': 'Disables user-initiated history deletion; history is still recorded.'},
+        {'Name': 'Block Local Network Access', 'Key': 'LocalNetworkAccessBlockedForUrls', 'Value': ['*'], 'Type': 'array', 'ToolTip': 'Blocks local network requests from matching origins subject to higher-priority rules. Can break casting and local integrations.'},
+        {'Name': 'Block Microphone Access', 'Key': 'AudioCaptureAllowed', 'Value': False, 'Type': 'bool', 'ToolTip': 'Blocks microphone requests except where an explicit capture allowlist applies.'},
+        {'Name': 'Block Camera Access', 'Key': 'VideoCaptureAllowed', 'Value': False, 'Type': 'bool', 'ToolTip': 'Blocks camera requests except where an explicit capture allowlist applies.'},
+        {'Name': 'Remove Always Allow for External Apps', 'Key': 'ExternalProtocolDialogShowAlwaysOpenCheckbox', 'Value': False, 'Type': 'bool', 'ToolTip': 'Removes the Always Allow checkbox from external app launch prompts.'},
         {"Name": "Disable Guest Mode", "Key": "BrowserGuestModeEnabled", "Value": False, "Type": "bool", "ToolTip": "Disables the guest profile escape hatch.\n\nSuggested Settings for Privacy: Unticked | Security: Ticked"},
         {"Name": "Block All Extensions", "Key": "ExtensionInstallBlocklist", "Value": ["*"], "Type": "array", "ToolTip": "Completely blocks all extension installations.\n\nSuggested Settings for Privacy: Unticked | Security: Unticked"},
         {"Name": "Block Sideloaded Extensions", "Key": "BlockExternalExtensions", "Value": True, "Type": "bool", "ToolTip": "Blocks silent extension installs while leaving user-chosen extensions working.\n\nSuggested Settings for Privacy: Ticked | Security: Ticked"},
@@ -380,13 +379,52 @@ def main():
         {"Name": "HID Devices", "Key": "DefaultWebHidGuardSetting", "Options": ["Not Set", "Ask", "Block"], "ToolTip": "Allows sites to request access to Human Interface Devices (e.g. controllers).\n\nSuggested Settings for Privacy: Block | Security: Block"},
         {"Name": "File Editing", "Key": "DefaultFileSystemReadGuardSetting", "Options": ["Not Set", "Ask", "Block"], "ToolTip": "Allows sites to read and save files directly to your local file system.\n\nSuggested Settings for Privacy: Block | Security: Block"},
         {"Name": "Clipboard", "Key": "DefaultClipboardSetting", "Options": ["Not Set", "Ask", "Block"], "ToolTip": "Allows sites to read text and images copied to your clipboard.\n\nSuggested Settings for Privacy: Block | Security: Block"},
-        {"Name": "Window Management", "Key": "DefaultWindowPlacementSetting", "Options": ["Not Set", "Ask", "Block"], "ToolTip": "Allows sites to open windows on specific monitors or in fullscreen.\n\nSuggested Settings for Privacy: Block | Security: Block"},
+        {"Name": "Window Management", "Key": "DefaultWindowManagementSetting", "Options": ["Not Set", "Ask", "Block"], "ToolTip": "Allows sites to open windows on specific monitors or in fullscreen.\n\nSuggested Settings for Privacy: Block | Security: Block"},
         {"Name": "Local Fonts", "Key": "DefaultLocalFontsSetting", "Options": ["Not Set", "Ask", "Block"], "ToolTip": "Allows sites to fingerprint your device based on locally installed fonts.\n\nSuggested Settings for Privacy: Block | Security: Block"},
-        {"Name": "Payment Handlers", "Key": "PaymentMethodQueryEnabled", "Options": ["Not Set", "Block", "Allow"], "ToolTip": "Allows sites to check if you have local payment apps installed.\n\nSuggested Settings for Privacy: Block | Security: Block"},
+        {"Name": "Payment Handlers", "Key": "PaymentMethodQueryEnabled", "Options": ["Not Set", "Block", "Allow"], "ToolTip": "Block hides saved payment capability: canMakePayment returns true; hasEnrolledInstrument returns false.\n\nSuggested Settings for Privacy: Block | Security: Block"},
         {"Name": "Motion Sensors", "Key": "DefaultSensorsSetting", "Options": ["Not Set", "Block", "Allow"], "ToolTip": "Allows sites to access device orientation and motion sensors.\n\nSuggested Settings for Privacy: Block | Security: Block"},
     ]
 
     ALL_FEATURES = telemetry_features + privacy_features + brave_features + perf_features + access_features
+
+    # Names earlier SlimBrave releases wrote that Brave does not read (wrong or deprecated
+    # policy names), mapped to the current feature key and the value SlimBrave used to write.
+    LEGACY_FEATURE_NAMES = {
+        "BraveDeAMPEnabled": ("BraveDeAmpEnabled", True),
+        "BraveLocalAiEnabled": ("BraveLocalAIEnabled", False),
+        "BraveEmailAliasesEnabled": ("EmailAliasesEnabled", False),
+        "BraveTrackersStrippingEnabled": ("BraveTrackingQueryParametersFilteringEnabled", True),
+        "GlobalPrivacyControlEnabled": ("BraveGlobalPrivacyControlEnabled", True),
+        "ReduceAcceptLanguage": ("BraveReduceLanguageEnabled", True),
+        "SafeBrowsingProceedAnywayDisabled": ("DisableSafeBrowsingProceedAnyway", True),
+        "DeveloperToolsDisabled": ("DeveloperToolsAvailability", True),
+    }
+    LEGACY_PERMISSION_NAMES = {"DefaultWindowPlacementSetting": "DefaultWindowManagementSetting"}
+
+    def resolve_legacy_key(key):
+        if key in LEGACY_FEATURE_NAMES:
+            return LEGACY_FEATURE_NAMES[key][0]
+        return LEGACY_PERMISSION_NAMES.get(key, key)
+
+    def find_legacy_policies(raw):
+        """Map old-name policies in a raw policy dict to the current settings they meant."""
+        found = {}
+        if not isinstance(raw, dict):
+            return found
+        for old, (new, value) in LEGACY_FEATURE_NAMES.items():
+            if old in raw and coerce_bool(raw[old]) is value:
+                found[new] = 1
+        for old, new in LEGACY_PERMISSION_NAMES.items():
+            try:
+                choice = {1: "Allow", 2: "Block", 3: "Ask"}.get(int(raw.get(old)))
+            except (TypeError, ValueError):
+                choice = None
+            if choice:
+                found[new] = choice
+        return found
+
+    legacy_policy_hits = {}
+    legacy_prompt_shown = [False]
     managed_keys = {feat.get("RealKey", feat["Key"]) for feat in ALL_FEATURES}
     managed_keys.update({perm["Key"] for perm in permission_settings})
     managed_keys.update({
@@ -405,12 +443,12 @@ def main():
         "DefaultNotificationsSetting", "DefaultJavaScriptSetting", "DefaultImagesSetting",
         "DefaultPopupsSetting", "DefaultWebUsbGuardSetting", "DefaultSerialGuardSetting",
         "DefaultWebHidGuardSetting", "DefaultFileSystemReadGuardSetting", "DefaultFileSystemWriteGuardSetting",
-        "DefaultClipboardSetting", "DefaultWindowPlacementSetting", "DefaultLocalFontsSetting",
+        "DefaultClipboardSetting", "DefaultWindowManagementSetting", "DefaultLocalFontsSetting",
         "DefaultSensorsSetting",
     }
 
     root = tk.Tk()
-    root.title("SlimBrave - Revived v1.2.1 (macOS)")
+    root.title("SlimBrave - Revived v1.2.2 (macOS)")
     root.geometry("1100x600")
     root.minsize(980, 450)
     root.configure(bg="#191919")
@@ -973,6 +1011,7 @@ def main():
             try:
                 data = plist_load_any(USER_MANAGED_PREFS_FILE)
                 if isinstance(data, dict):
+                    legacy_policy_hits.update(find_legacy_policies(data))
                     cleaned, _ = sanitize_managed_payload(data)
                     return cleaned
             except Exception as e:
@@ -982,6 +1021,7 @@ def main():
             try:
                 data = plist_load_any(SYSTEM_MANAGED_PREFS_FILE)
                 if isinstance(data, dict):
+                    legacy_policy_hits.update(find_legacy_policies(data))
                     cleaned, _ = sanitize_managed_payload(data)
                     return cleaned
             except Exception as e:
@@ -990,11 +1030,14 @@ def main():
         return {}
 
     def merged_policy_source_for_ui():
+        legacy_policy_hits.clear()
         payload = {}
         payload.update(read_managed_prefs_dict())
 
         legacy = defaults_export_domain_dict()
         if isinstance(legacy, dict):
+            for key, value in find_legacy_policies(legacy).items():
+                legacy_policy_hits.setdefault(key, value)
             for key in managed_keys:
                 if key in legacy and key not in payload:
                     payload[key] = legacy[key]
@@ -1068,7 +1111,7 @@ def main():
 
         removed = []
         for key in list(domain_data.keys()):
-            if key in managed_keys:
+            if key in managed_keys or key in LEGACY_FEATURE_NAMES or key in LEGACY_PERMISSION_NAMES:
                 removed.append(key)
                 domain_data.pop(key, None)
 
@@ -1243,10 +1286,12 @@ def main():
         dns_tpl_var.set("")
 
         for key in data.get("Features", []):
+            key = resolve_legacy_key(key)
             if key in all_feature_vars:
                 all_feature_vars[key].set(1)
 
         for key, val in data.get("Permissions", {}).items():
+            key = resolve_legacy_key(key)
             if key in all_perm_vars:
                 all_perm_vars[key].set(val)
 
@@ -1283,6 +1328,31 @@ def main():
             messagebox.showinfo("Cleanup Complete", msg.strip())
             reload_ui_from_registry()
 
+    def stage_legacy_policies():
+        # Settings written under an old policy name are not enforced by Brave. Stage them
+        # under the current name as unsaved changes so the markers flag them and Apply
+        # rewrites them.
+        staged = 0
+        for key, value in legacy_policy_hits.items():
+            if key in all_feature_vars:
+                if all_feature_vars[key].get() != 1:
+                    all_feature_vars[key].set(1)
+                    staged += 1
+            elif key in all_perm_vars and all_perm_vars[key].get() == "Not Set":
+                if value in next(p["Options"] for p in permission_settings if p["Key"] == key):
+                    all_perm_vars[key].set(value)
+                    staged += 1
+        if staged:
+            set_status(f"{staged} setting(s) use outdated policy names and are not enforced. Click Apply Settings to re-save them.")
+            if not legacy_prompt_shown[0]:
+                legacy_prompt_shown[0] = True
+                root.after(200, lambda: messagebox.showwarning(
+                    "Re-save Your SlimBrave Settings",
+                    f"SlimBrave found {staged} setting(s) saved by an older version of SlimBrave under "
+                    "policy names Brave does not read, so Brave is not enforcing them.\n\n"
+                    "They have been re-selected for you and are marked with (?). "
+                    "Click Apply Settings to re-save your configuration, then install the new profile in System Settings when prompted."))
+
     def reload_ui_from_registry():
         global HAS_PROMPTED_CLEANUP
         
@@ -1309,10 +1379,12 @@ def main():
         else:
             status = "No SlimBrave policies active."
 
+        legacy_policy_hits.clear()
         payload = merged_policy_source_for_ui() if profile_active or has_legacy else {}
         apply_payload_to_ui(payload)
 
         set_status(status)
+        stage_legacy_policies()
 
         if profile_active and has_legacy and not HAS_PROMPTED_CLEANUP:
             HAS_PROMPTED_CLEANUP = True
@@ -1507,8 +1579,15 @@ def main():
             return
 
         try:
-            data, notes = read_import(f, {r["Key"]: r.get("RealKey", r["Key"]) for r in ALL_FEATURES},
-                                      {r["Key"]: r["Options"] for r in permission_settings})
+            feature_map = {r["Key"]: r.get("RealKey", r["Key"]) for r in ALL_FEATURES}
+            option_map = {r["Key"]: r["Options"] for r in permission_settings}
+            # Accept files exported before policy names were corrected.
+            for old, (new, _) in LEGACY_FEATURE_NAMES.items():
+                if new in feature_map:
+                    feature_map[old] = feature_map[new]
+            for old, new in LEGACY_PERMISSION_NAMES.items():
+                option_map[old] = option_map[new]
+            data, notes = read_import(f, feature_map, option_map)
         except (OSError, ValueError, RecursionError) as exc:
             messagebox.showerror("Import failed", str(exc))
             return
@@ -1589,7 +1668,7 @@ def main():
                     messagebox.showwarning(
                         "Manual Removal Required",
                         "SlimBrave settings cleared locally, but macOS blocked automatic removal of the active Configuration Profile.\n\n"
-                        "You must manually delete it by going to macOS System Settings -> Privacy & Security -> Profiles, selecting 'SlimBrave Policy', and clicking the '-' button."
+                        "Remove it manually in System Settings → General → Device Management (Privacy & Security → Profiles on Ventura or Sonoma): select 'SlimBrave Policy' and click the '-' button."
                     )
                 else:
                     messagebox.showinfo("Apply", "SlimBrave settings cleared successfully!")
@@ -1792,14 +1871,13 @@ def main():
     PRESETS = {'Maximum Privacy': (['AccessibilityImageLabelsEnabled',
                           'AutofillAddressEnabled',
                           'AutofillCreditCardEnabled',
-                          'BackgroundModeEnabled',
                           'BasicAuthOverHttpEnabled',
                           'BlockExternalExtensions',
                           'BlockThirdPartyCookies',
                           'BraveAIChatEnabled',
-                          'BraveDeAMPEnabled',
+                          'BraveDeAmpEnabled',
                           'BraveDebouncingEnabled',
-                          'BraveLocalAiEnabled',
+                          'BraveLocalAIEnabled',
                           'BraveNewsDisabled',
                           'BraveP3AEnabled',
                           'BravePlaylistEnabled',
@@ -1807,7 +1885,8 @@ def main():
                           'BraveSpeedreaderEnabled',
                           'BraveStatsPingEnabled',
                           'BraveTalkDisabled',
-                          'BraveTrackersStrippingEnabled',
+                          'BraveTrackingQueryParametersFilteringEnabled',
+                          'BraveVPNDisabled',
                           'BraveWalletDisabled',
                           'BraveWaybackMachineEnabled',
                           'BraveWebDiscoveryEnabled',
@@ -1815,12 +1894,12 @@ def main():
                           'DefaultJavaScriptOptimizerSetting',
                           'ExtensionInstallTypeBlocklist',
                           'ExternalProtocolDialogShowAlwaysOpenCheckbox',
-                          'GlobalPrivacyControlEnabled',
+                          'BraveGlobalPrivacyControlEnabled',
                           'HttpsOnlyMode',
                           'MetricsReportingEnabled',
                           'NetworkPredictionOptions',
                           'OriginKeyedProcessesEnabled',
-                          'ReduceAcceptLanguage',
+                          'BraveReduceLanguageEnabled',
                           'RemoteDebuggingAllowed',
                           'SearchSuggestEnabled',
                           'SitePerProcess',
@@ -1836,18 +1915,17 @@ def main():
                           'DefaultWebHidGuardSetting': 'Block',
                           'DefaultFileSystemReadGuardSetting': 'Block',
                           'DefaultClipboardSetting': 'Block',
-                          'DefaultWindowPlacementSetting': 'Block',
+                          'DefaultWindowManagementSetting': 'Block',
                           'DefaultLocalFontsSetting': 'Block',
                           'PaymentMethodQueryEnabled': 'Block',
                           'DefaultSensorsSetting': 'Block'},
                          'On',
                          'Automatic'),
-     'High Security': (['BackgroundModeEnabled',
-                        'BasicAuthOverHttpEnabled',
+     'High Security': (['BasicAuthOverHttpEnabled',
                         'BlockExternalExtensions',
                         'BlockThirdPartyCookies',
                         'BraveAIChatEnabled',
-                        'BraveLocalAiEnabled',
+                        'BraveLocalAIEnabled',
                         'BraveNewsDisabled',
                         'BraveP3AEnabled',
                         'BravePlaylistEnabled',
@@ -1855,6 +1933,7 @@ def main():
                         'BraveSpeedreaderEnabled',
                         'BraveStatsPingEnabled',
                         'BraveTalkDisabled',
+                        'BraveVPNDisabled',
                         'BraveWalletDisabled',
                         'BraveWaybackMachineEnabled',
                         'BraveWebDiscoveryEnabled',
@@ -1866,7 +1945,7 @@ def main():
                         'OriginKeyedProcessesEnabled',
                         'RemoteDebuggingAllowed',
                         'SSLErrorOverrideAllowed',
-                        'SafeBrowsingProceedAnywayDisabled',
+                        'DisableSafeBrowsingProceedAnyway',
                         'SitePerProcess',
                         'UrlKeyedAnonymizedDataCollectionEnabled',
                         'XSLTEnabled'],
@@ -1878,12 +1957,12 @@ def main():
                         'DefaultClipboardSetting': 'Block'},
                        'On',
                        'Automatic'),
-     'Performance Focused': (['BackgroundModeEnabled',
-                              'BraveLocalAiEnabled',
+     'Performance Focused': (['BraveLocalAIEnabled',
                               'BraveNewsDisabled',
                               'BravePlaylistEnabled',
                               'BraveRewardsDisabled',
                               'BraveTalkDisabled',
+                              'BraveVPNDisabled',
                               'BraveWalletDisabled',
                               'EnableMediaRouter',
                               'HighEfficiencyModeEnabled'],
@@ -1893,7 +1972,7 @@ def main():
      'Strict Parental Controls': (['AllowDeletingBrowserHistory',
                                    'BasicAuthOverHttpEnabled',
                                    'BraveAIChatEnabled',
-                                   'BraveLocalAiEnabled',
+                                   'BraveLocalAIEnabled',
                                    'BrowserGuestModeEnabled',
                                    'ExtensionInstallBlocklist',
                                    'ExtensionInstallTypeBlocklist',
@@ -1903,7 +1982,7 @@ def main():
                                    'PromptForDownloadLocation',
                                    'RemoteDebuggingAllowed',
                                    'SSLErrorOverrideAllowed',
-                                   'SafeBrowsingProceedAnywayDisabled',
+                                   'DisableSafeBrowsingProceedAnyway',
                                    'SpellCheckServiceEnabled',
                                    'SyncDisabled',
                                    'TorDisabled'],
@@ -1914,18 +1993,18 @@ def main():
      'Balanced Privacy': (['BasicAuthOverHttpEnabled',
                            'BlockExternalExtensions',
                            'BlockThirdPartyCookies',
-                           'BraveDeAMPEnabled',
+                           'BraveDeAmpEnabled',
                            'BraveDebouncingEnabled',
-                           'BraveLocalAiEnabled',
+                           'BraveLocalAIEnabled',
                            'BraveNewsDisabled',
                            'BraveP3AEnabled',
                            'BravePlaylistEnabled',
                            'BraveRewardsDisabled',
                            'BraveStatsPingEnabled',
-                           'BraveTrackersStrippingEnabled',
+                           'BraveTrackingQueryParametersFilteringEnabled',
                            'BraveWalletDisabled',
                            'ExtensionInstallTypeBlocklist',
-                           'GlobalPrivacyControlEnabled',
+                           'BraveGlobalPrivacyControlEnabled',
                            'MetricsReportingEnabled',
                            'RemoteDebuggingAllowed',
                            'SpellCheckServiceEnabled',
@@ -1935,9 +2014,9 @@ def main():
                            'DefaultSensorsSetting': 'Block'},
                           'On',
                           'Automatic'),
-     'Developer': (['BraveDeAMPEnabled',
+     'Developer': (['BraveDeAmpEnabled',
                     'BraveDebouncingEnabled',
-                    'BraveLocalAiEnabled',
+                    'BraveLocalAIEnabled',
                     'BraveNewsDisabled',
                     'BravePlaylistEnabled',
                     'BraveRewardsDisabled',
@@ -1947,8 +2026,8 @@ def main():
                    'On',
                    ''),
      'Brave Origin': (['BraveAIChatEnabled',
-                       'BraveEmailAliasesEnabled',
-                       'BraveLocalAiEnabled',
+                       'EmailAliasesEnabled',
+                       'BraveLocalAIEnabled',
                        'BraveNewsDisabled',
                        'BraveP3AEnabled',
                        'BravePlaylistEnabled',
@@ -1956,6 +2035,7 @@ def main():
                        'BraveSpeedreaderEnabled',
                        'BraveStatsPingEnabled',
                        'BraveTalkDisabled',
+                       'BraveVPNDisabled',
                        'BraveWalletDisabled',
                        'BraveWaybackMachineEnabled',
                        'BraveWebDiscoveryEnabled',
@@ -2114,8 +2194,17 @@ def main():
     save_status_label.pack(side="right", padx=(50, 0))
 
     class ScrollableFrame(tk.Frame):
+        touchpad_supported = None
+
         def __init__(self, parent, bg, **kwargs):
             super().__init__(parent, bg=bg, **kwargs)
+            if ScrollableFrame.touchpad_supported is None:
+                try:
+                    self.bind("<TouchpadScroll>", lambda e: None)
+                    self.unbind("<TouchpadScroll>")
+                    ScrollableFrame.touchpad_supported = True
+                except tk.TclError:
+                    ScrollableFrame.touchpad_supported = False
             self.canvas = tk.Canvas(self, bg=bg, highlightthickness=0, bd=0)
             self.scrollbar = ttk.Scrollbar(self, orient="vertical", command=self._scrollbar_view, style="Dark.Vertical.TScrollbar")
             self.inner_frame = tk.Frame(self.canvas, bg=bg)
@@ -2162,16 +2251,34 @@ def main():
             elif event.num == 5:
                 delta = 1
             else:
-                delta = -1 * int(event.delta / 120) if event.delta else 0
-                if sys.platform == "darwin" and event.delta:
+                # Whole notches report multiples of 120; macOS and high-resolution
+                # wheels report smaller deltas that int() would round to zero.
+                delta = -int(event.delta / 120) if abs(event.delta) >= 120 else 0
+                if not delta and event.delta:
                     delta = -1 if event.delta > 0 else 1
             self.scroll(delta)
+            return "break"
+
+        def _on_touchpad(self, event):
+            # Tk 9 reports two-finger trackpad scrolling as <TouchpadScroll>, not
+            # <MouseWheel>, with the X and Y pixel deltas packed into %D.
+            dy = event.delta & 0xFFFF
+            if dy >= 0x8000:
+                dy -= 0x10000
+            if dy and self._has_overflow():
+                region = self.canvas.cget("scrollregion").split()
+                total = float(region[3]) if len(region) == 4 else 0.0
+                if total > 0:
+                    top = self.canvas.canvasy(0) - dy
+                    self.canvas.yview_moveto(max(0.0, top) / total)
             return "break"
 
         def _bind_mousewheel(self, widget):
             widget.bind("<MouseWheel>", self._on_mousewheel, add="+")
             widget.bind("<Button-4>", self._on_mousewheel, add="+")
             widget.bind("<Button-5>", self._on_mousewheel, add="+")
+            if ScrollableFrame.touchpad_supported:
+                widget.bind("<TouchpadScroll>", self._on_touchpad, add="+")
             for child in widget.winfo_children():
                 self._bind_mousewheel(child)
 
