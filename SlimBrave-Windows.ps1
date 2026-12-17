@@ -1,7 +1,7 @@
 # Slimbrave - Revived - v1.2.2 (Windows)
 
 if (-not ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    Start-Process powershell -ArgumentList "-File `"$($MyInvocation.MyCommand.Path)`"" -Verb RunAs
+    Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$($MyInvocation.MyCommand.Path)`"" -Verb RunAs
     exit
 }
 
@@ -686,8 +686,6 @@ function Remove-SlimBraveList ($Feature) {
 # Names earlier SlimBrave releases wrote that Brave does not read (wrong or deprecated
 # policy names), mapped to the current feature key and the value SlimBrave used to write.
 $script:legacyFeatureNames = [ordered]@{
-    BraveDeAMPEnabled                 = @('BraveDeAmpEnabled', 1)
-    BraveLocalAiEnabled               = @('BraveLocalAIEnabled', 0)
     BraveEmailAliasesEnabled          = @('EmailAliasesEnabled', 0)
     BraveTrackersStrippingEnabled     = @('BraveTrackingQueryParametersFilteringEnabled', 1)
     GlobalPrivacyControlEnabled       = @('BraveGlobalPrivacyControlEnabled', 1)
@@ -696,10 +694,15 @@ $script:legacyFeatureNames = [ordered]@{
     DeveloperToolsDisabled            = @('DeveloperToolsAvailability', 1)
 }
 $script:legacyPermissionNames = @{ DefaultWindowPlacementSetting = 'DefaultWindowManagementSetting' }
+# Old spellings that differ from the current name only in case. Registry value names are
+# case-insensitive, so these are the same values as the current names and must never be
+# treated as retired there; they only rename keys in imported settings files.
+$script:legacyCaseAliases = @{ BraveDeAMPEnabled = 'BraveDeAmpEnabled'; BraveLocalAiEnabled = 'BraveLocalAIEnabled' }
 
 function Resolve-LegacyKey ([string]$Key) {
     if ($script:legacyFeatureNames.Contains($Key)) { return $script:legacyFeatureNames[$Key][0] }
     if ($script:legacyPermissionNames.ContainsKey($Key)) { return $script:legacyPermissionNames[$Key] }
+    if ($script:legacyCaseAliases.ContainsKey($Key)) { return $script:legacyCaseAliases[$Key] }
     return $Key
 }
 
